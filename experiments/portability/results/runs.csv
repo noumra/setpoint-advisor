@@ -1,0 +1,6 @@
+variant,arm,seed,status,wall_time_s,error,commit,dirty
+p,safe_bo,0,ok,4.27424,,27f7e191ba9af9afe99536084fb0f4b862f2403b,false
+p,safe_bo,1,ok,3.83391,,27f7e191ba9af9afe99536084fb0f4b862f2403b,false
+p,safe_bo,2,ok,3.1009,,27f7e191ba9af9afe99536084fb0f4b862f2403b,false
+p,safe_bo,3,ok,3.54186,,27f7e191ba9af9afe99536084fb0f4b862f2403b,false
+p,safe_bo,4,ok,2.90139,,27f7e191ba9af9afe99536084fb0f4b862f2403b,false

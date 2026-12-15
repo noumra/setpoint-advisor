@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# Environments
+.venv/
+venv/
+
+# Raw run records, rewritten by each experiment
+experiments/*/results/**/*.json
+
+# Editors and OS
+.DS_Store
+.vscode/
+.idea/

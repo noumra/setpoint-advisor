@@ -1,0 +1,34 @@
+# Portability plant (experiments/common/plants.py, PortabilityPlant): safe-BO arm.
+# Generic, fictional values only. Must match the plant: checked by common/tests/test_plants.py.
+# A different structure from the benchmark: 2 knobs, the objective maximised, two soft
+# constraints (one >=, one <= on a log-transformed output), one hard constraint (>=).
+mode: cold_start
+seed: 0  # every run passes its own seed to run_bo, which overrides this one
+
+inputs:
+  - {name: speed, unit: "u", low: 100.0, high: 400.0}
+  - {name: ratio, unit: "-", low: 0.2,   high: 0.8}
+
+u0: {speed: 175.0, ratio: 0.5}
+initial_box:
+  speed: [145.0, 205.0]
+  ratio: [0.44, 0.56]
+# n_initial is left out: the default is 2 × the number of knobs (5 initial trials with u0).
+
+outputs:
+  - {name: yield,    unit: "u", transform: none, noise: {value: 0.5,  type: absolute}}
+  - {name: purity,   unit: "%", transform: none, noise: {value: 0.2,  type: absolute}}
+  - {name: residue,  unit: "u", transform: log,  noise: {value: 0.03, type: relative}}
+  - {name: strength, unit: "u", transform: none, noise: {value: 1.0,  type: absolute}}
+
+# target: fixed from the noise-free plant, between u0 and the true best.
+objective: {output: yield, direction: maximise, target: 75.0}
+
+constraints:
+  - {output: purity,   sense: ">=", limit: 95.0, kind: soft}
+  - {output: residue,  sense: "<=", limit: 2.0,  kind: soft}
+  - {output: strength, sense: ">=", limit: 50.0, kind: hard}
+
+context_variables: []
+max_trials: 30
+# Every other algorithm setting: the engine's defaults.

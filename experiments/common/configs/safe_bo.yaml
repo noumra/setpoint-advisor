@@ -1,0 +1,32 @@
+# Benchmark plant family (experiments/common/plants.py, variants a, b, c): safe-BO arm.
+# Generic, fictional values only. Must match the plant: checked by common/tests/test_plants.py.
+mode: cold_start
+seed: 0  # every run passes its own seed to run_bo, which overrides this one
+
+inputs:
+  - {name: x1, unit: "u", low: 0.0,  high: 100.0}
+  - {name: x2, unit: "u", low: 20.0, high: 80.0}
+  - {name: x3, unit: "u", low: 0.0,  high: 10.0}
+
+u0: {x1: 20.0, x2: 35.0, x3: 4.0}
+initial_box:
+  x1: [10.0, 30.0]
+  x2: [29.0, 41.0]
+  x3: [3.0, 5.0]
+# n_initial is left out: the default is 2 × the number of knobs (7 initial trials with u0).
+
+outputs:
+  - {name: cost,    unit: "u", transform: log,  noise: {value: 0.02, type: relative}}
+  - {name: quality, unit: "u", transform: none, noise: {value: 0.5,  type: absolute}}
+  - {name: load,    unit: "u", transform: none, noise: {value: 1.0,  type: absolute}}
+
+# target: fixed before any run from the noise-free plant, above the true best of every variant.
+objective: {output: cost, direction: minimise, target: 2.5}
+
+constraints:
+  - {output: quality, sense: ">=", limit: 70.0,  kind: soft}
+  - {output: load,    sense: "<=", limit: 100.0, kind: hard}
+
+context_variables: []
+max_trials: 30
+# Every other algorithm setting: the engine's defaults.

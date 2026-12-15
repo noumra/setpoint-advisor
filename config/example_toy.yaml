@@ -1,0 +1,30 @@
+# Public example configuration: generic values only, safe to commit.
+# Pair it with a toy simulator in which u0 is safe and part of the search box is unsafe.
+mode: cold_start
+seed: 0
+
+inputs:
+  - {name: x1, unit: "-", low: 0.0, high: 1.0}
+  - {name: x2, unit: "-", low: 0.0, high: 1.0}
+  - {name: x3, unit: "-", low: 0.0, high: 1.0}
+
+u0: {x1: 0.5, x2: 0.5, x3: 0.5}
+initial_box:
+  x1: [0.4, 0.6]
+  x2: [0.4, 0.6]
+  x3: [0.4, 0.6]
+# n_initial is left out: the default is 2 × the number of knobs.
+
+outputs:
+  - {name: cost,    unit: "u",  transform: log,  noise: {value: 0.02, type: absolute}}
+  - {name: quality, unit: "u",  transform: none, noise: {value: 0.2,  type: absolute}}
+  - {name: load,    unit: "u",  transform: none, noise: {value: 0.5,  type: absolute}}
+
+objective: {output: cost, direction: minimise, target: 0.8}
+
+constraints:
+  - {output: quality, sense: ">=", limit: 40.0, kind: soft}
+  - {output: load,    sense: "<=", limit: 100.0, kind: hard}
+
+context_variables: []
+# Every algorithm setting not set here takes its default value.
